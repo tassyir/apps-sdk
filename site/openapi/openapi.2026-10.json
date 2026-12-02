@@ -6204,7 +6204,7 @@
               "maxLength": 1000,
               "type": "string"
             },
-            "description": "Return only these top-level fields, separated by commas; the id is always kept. The response schema describes the whole resource. An unknown name is 400 `INVALID_FIELDS`. Fields: `id`, `storeId`, `name`, `slug`, `description`, `type`, `active`, `visible`, `currency`, `price`, `compareAtPrice`, `sku`, `barcode`, `image`, `images`, `weightKg`, `dimensionsCm`, `tracksInventory`, `allowOutOfStockOrders`, `isFragile`, `collectionIds`, `brandId`, `options`, `variants`, `createdAt`, `updatedAt`."
+            "description": "Return only these top-level fields, separated by commas; the id is always kept. The response schema describes the whole resource. An unknown name is 400 `INVALID_FIELDS`. Fields: `id`, `storeId`, `name`, `slug`, `description`, `type`, `active`, `visible`, `currency`, `price`, `compareAtPrice`, `sku`, `barcode`, `image`, `images`, `weightKg`, `dimensionsCm`, `tracksInventory`, `allowOutOfStockOrders`, `isFragile`, `deliveryNote`, `collectionIds`, `brandId`, `options`, `variants`, `createdAt`, `updatedAt`."
           },
           {
             "name": "limit",
@@ -6410,7 +6410,7 @@
               "maxLength": 1000,
               "type": "string"
             },
-            "description": "Return only these top-level fields, separated by commas; the id is always kept. The response schema describes the whole resource. An unknown name is 400 `INVALID_FIELDS`. Fields: `id`, `storeId`, `name`, `slug`, `description`, `type`, `active`, `visible`, `currency`, `price`, `compareAtPrice`, `sku`, `barcode`, `image`, `images`, `weightKg`, `dimensionsCm`, `tracksInventory`, `allowOutOfStockOrders`, `isFragile`, `collectionIds`, `brandId`, `options`, `variants`, `createdAt`, `updatedAt`."
+            "description": "Return only these top-level fields, separated by commas; the id is always kept. The response schema describes the whole resource. An unknown name is 400 `INVALID_FIELDS`. Fields: `id`, `storeId`, `name`, `slug`, `description`, `type`, `active`, `visible`, `currency`, `price`, `compareAtPrice`, `sku`, `barcode`, `image`, `images`, `weightKg`, `dimensionsCm`, `tracksInventory`, `allowOutOfStockOrders`, `isFragile`, `deliveryNote`, `collectionIds`, `brandId`, `options`, `variants`, `createdAt`, `updatedAt`."
           },
           {
             "$ref": "#/components/parameters/IdempotencyKey"
@@ -6774,7 +6774,7 @@
               "maxLength": 1000,
               "type": "string"
             },
-            "description": "Return only these top-level fields, separated by commas; the id is always kept. The response schema describes the whole resource. An unknown name is 400 `INVALID_FIELDS`. Fields: `id`, `storeId`, `name`, `slug`, `description`, `type`, `active`, `visible`, `currency`, `price`, `compareAtPrice`, `sku`, `barcode`, `image`, `images`, `weightKg`, `dimensionsCm`, `tracksInventory`, `allowOutOfStockOrders`, `isFragile`, `collectionIds`, `brandId`, `options`, `variants`, `createdAt`, `updatedAt`."
+            "description": "Return only these top-level fields, separated by commas; the id is always kept. The response schema describes the whole resource. An unknown name is 400 `INVALID_FIELDS`. Fields: `id`, `storeId`, `name`, `slug`, `description`, `type`, `active`, `visible`, `currency`, `price`, `compareAtPrice`, `sku`, `barcode`, `image`, `images`, `weightKg`, `dimensionsCm`, `tracksInventory`, `allowOutOfStockOrders`, `isFragile`, `deliveryNote`, `collectionIds`, `brandId`, `options`, `variants`, `createdAt`, `updatedAt`."
           }
         ],
         "responses": {
@@ -6968,7 +6968,7 @@
               "maxLength": 1000,
               "type": "string"
             },
-            "description": "Return only these top-level fields, separated by commas; the id is always kept. The response schema describes the whole resource. An unknown name is 400 `INVALID_FIELDS`. Fields: `id`, `storeId`, `name`, `slug`, `description`, `type`, `active`, `visible`, `currency`, `price`, `compareAtPrice`, `sku`, `barcode`, `image`, `images`, `weightKg`, `dimensionsCm`, `tracksInventory`, `allowOutOfStockOrders`, `isFragile`, `collectionIds`, `brandId`, `options`, `variants`, `createdAt`, `updatedAt`."
+            "description": "Return only these top-level fields, separated by commas; the id is always kept. The response schema describes the whole resource. An unknown name is 400 `INVALID_FIELDS`. Fields: `id`, `storeId`, `name`, `slug`, `description`, `type`, `active`, `visible`, `currency`, `price`, `compareAtPrice`, `sku`, `barcode`, `image`, `images`, `weightKg`, `dimensionsCm`, `tracksInventory`, `allowOutOfStockOrders`, `isFragile`, `deliveryNote`, `collectionIds`, `brandId`, `options`, `variants`, `createdAt`, `updatedAt`."
           },
           {
             "$ref": "#/components/parameters/IdempotencyKey"
@@ -23393,6 +23393,17 @@
           "isFragile": {
             "type": "boolean"
           },
+          "deliveryNote": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "brandId": {
             "anyOf": [
               {
@@ -28670,6 +28681,17 @@
             "type": "boolean",
             "description": "Needs careful handling: an order holding it is marked fragile for its carrier at dispatch."
           },
+          "deliveryNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The product's default note for the courier, appended after each order's own delivery note at dispatch. Null when none."
+          },
           "collectionIds": {
             "type": "array",
             "items": {
@@ -28754,6 +28776,7 @@
           "tracksInventory",
           "allowOutOfStockOrders",
           "isFragile",
+          "deliveryNote",
           "collectionIds",
           "brandId",
           "options",
@@ -29826,6 +29849,17 @@
           },
           "isFragile": {
             "type": "boolean"
+          },
+          "deliveryNote": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "brandId": {
             "anyOf": [
@@ -32933,6 +32967,7 @@
                 "tracksInventory",
                 "allowOutOfStockOrders",
                 "isFragile",
+                "deliveryNote",
                 "collectionIds",
                 "brandId",
                 "options",
@@ -33141,6 +33176,7 @@
                 "tracksInventory",
                 "allowOutOfStockOrders",
                 "isFragile",
+                "deliveryNote",
                 "collectionIds",
                 "brandId",
                 "options",
