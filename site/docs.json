@@ -196,6 +196,7 @@
               "errors/product-option-value-empty",
               "errors/product-option-value-not-found",
               "errors/product-sku-duplicate-in-product",
+              "errors/product-sku-needs-stock-link",
               "errors/product-sku-taken",
               "errors/product-slug-invalid",
               "errors/product-slug-taken",

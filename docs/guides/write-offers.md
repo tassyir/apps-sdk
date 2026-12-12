@@ -86,15 +86,15 @@ carries `price`). Every field is checked by the same rules as the dashboard.
 `config` per kind (money is whole dinars; an unknown key is `OFFER_INVALID`
 with `UNKNOWN_FIELD`):
 
-| `kind`             | `config`                                                                                                                       | Targets                                                   |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| `quantity`         | `{ priceMode, tiers: [{ pieces, price, label, preselected, freeDelivery }] }`; `priceMode` `total`, `percent` or `amount_each` | `product` or `variant`, role `buy`                        |
-| `free_delivery`    | `{ threshold: { kind: "pieces" \| "amount", value }, delivery: "home" \| "desk" \| "both", wilayas }`                          | none (store-wide)                                         |
-| `product_discount` | `{ valueType: "percent" \| "fixed", value, maxAmount?, showCountdown? }`                                                       | `all` alone, or products, variants and collections        |
-| `order_discount`   | `{ valueType: "percent" \| "fixed", value, maxAmount?, minimum: { kind: "pieces" \| "amount", value } \| null }`               | none                                                      |
-| `bxgy`             | `{ buy: { pieces }, get: { pieces, discount }, maxPerOrder }`: buy 2, get 1 free                                               | `buy` (required to publish) and `get`                     |
-| `addon`            | `{ price: { type, value }, maxQuantity, beforeSubmit, afterSubmit }`: a product offered next to the order                      | `addon` (1 to 5 products or variants, required) and `buy` |
-| `app`              | `{ typeHandle, rule }`: an offer of one of your own types, [below](#your-own-offer-types)                                      | none (the rule names its lines)                           |
+| `kind`             | `config`                                                                                                                                                          | Targets                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `quantity`         | `{ priceMode, tiers: [{ pieces, price, label, preselected, freeDelivery }] }`; `priceMode` `total`, `percent` or `amount_each`                                    | `product` or `variant`, role `buy`                        |
+| `free_delivery`    | `{ threshold: { kind: "pieces" \| "amount", value }, delivery: "home" \| "desk" \| "both", wilayas }`                                                             | none (store-wide)                                         |
+| `product_discount` | `{ valueType: "percent" \| "fixed", value, maxAmount?, everyPieces?, showCountdown? }` (`everyPieces`, 2 to 10000, fixed only: `value` once per that many pieces) | `all` alone, or products, variants and collections        |
+| `order_discount`   | `{ valueType: "percent" \| "fixed", value, maxAmount?, minimum: { kind: "pieces" \| "amount", value } \| null }`                                                  | none                                                      |
+| `bxgy`             | `{ buy: { pieces }, get: { pieces, discount }, maxPerOrder }`: buy 2, get 1 free                                                                                  | `buy` (required to publish) and `get`                     |
+| `addon`            | `{ price: { type, value }, maxQuantity, beforeSubmit, afterSubmit }`: a product offered next to the order                                                         | `addon` (1 to 5 products or variants, required) and `buy` |
+| `app`              | `{ typeHandle, rule }`: an offer of one of your own types, [below](#your-own-offer-types)                                                                         | none (the rule names its lines)                           |
 
 You read an offer back in the block of its kind (`quantity`, `freeDelivery`,
 `productDiscount`, `orderDiscount`, `bxgy`, `addon` or, for an app's own kind,
