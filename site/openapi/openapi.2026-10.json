@@ -7164,7 +7164,7 @@
             }
           },
           "409": {
-            "description": "Conflict: `IDEMPOTENCY_KEY_IN_USE`, `PRODUCT_SKU_TAKEN`, `PRODUCT_SLUG_TAKEN`.",
+            "description": "Conflict: `IDEMPOTENCY_KEY_IN_USE`, `PRODUCT_SKU_NEEDS_STOCK_LINK`, `PRODUCT_SKU_TAKEN`, `PRODUCT_SLUG_TAKEN`.",
             "headers": {
               "RateLimit-Limit": {
                 "$ref": "#/components/headers/RateLimit-Limit"
@@ -7194,6 +7194,7 @@
                         "code": {
                           "enum": [
                             "IDEMPOTENCY_KEY_IN_USE",
+                            "PRODUCT_SKU_NEEDS_STOCK_LINK",
                             "PRODUCT_SKU_TAKEN",
                             "PRODUCT_SLUG_TAKEN"
                           ]
@@ -7481,7 +7482,7 @@
             }
           },
           "409": {
-            "description": "Conflict: `IDEMPOTENCY_KEY_IN_USE`, `PRODUCT_DEFAULT_VARIANT`, `PRODUCT_SKU_TAKEN`.",
+            "description": "Conflict: `IDEMPOTENCY_KEY_IN_USE`, `PRODUCT_DEFAULT_VARIANT`, `PRODUCT_SKU_NEEDS_STOCK_LINK`, `PRODUCT_SKU_TAKEN`.",
             "headers": {
               "RateLimit-Limit": {
                 "$ref": "#/components/headers/RateLimit-Limit"
@@ -7512,6 +7513,7 @@
                           "enum": [
                             "IDEMPOTENCY_KEY_IN_USE",
                             "PRODUCT_DEFAULT_VARIANT",
+                            "PRODUCT_SKU_NEEDS_STOCK_LINK",
                             "PRODUCT_SKU_TAKEN"
                           ]
                         }
@@ -26338,7 +26340,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "valueType fixed: DZD off each unit."
+                    "description": "valueType fixed: DZD off each unit, or off each completed step of everyPieces pieces."
                   },
                   "maxAmount": {
                     "anyOf": [
@@ -26353,6 +26355,19 @@
                     ],
                     "description": "Cap on a percentage saving per unit, DZD."
                   },
+                  "everyPieces": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Fixed amount only: the discount is taken once per this many pieces of the covered products, pooled; null = off each piece."
+                  },
                   "showCountdown": {
                     "type": "boolean",
                     "description": "A countdown to the offer's end date is shown."
@@ -26363,6 +26378,7 @@
                   "percent",
                   "amount",
                   "maxAmount",
+                  "everyPieces",
                   "showCountdown"
                 ],
                 "additionalProperties": false
@@ -33821,6 +33837,13 @@
         400
       ],
       "fix": "Give each variant of the product its own SKU, or none: two variants of one product may not share one (case and surrounding spaces are ignored)."
+    },
+    "PRODUCT_SKU_NEEDS_STOCK_LINK": {
+      "title": "Conflict",
+      "statuses": [
+        409
+      ],
+      "fix": "Give each variant its own SKU, or none: two variants of one product share one only when they sell from the same stock, which a merchant sets in the dashboard (variantId and otherVariantId name them)."
     },
     "PRODUCT_SKU_TAKEN": {
       "title": "Conflict",
